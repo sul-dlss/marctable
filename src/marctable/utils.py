@@ -187,7 +187,7 @@ def process_records(
                         continue
 
                     key = f"F{field.tag}{sf.code}"
-                    if marc.get_subfield(field.tag, sf.code).repeatable:
+                    if marc.subfield_can_repeat_in_record(field.tag, sf.code):
                         value: ListOrString = r.get(key, [])
                         assert isinstance(value, list), (
                             "Repeatable field contains a string instead of list"
@@ -315,11 +315,10 @@ def _make_parquet_schema(
                 else:
                     cols.append((f"F{field_tag}", pyarrow_str))
             else:
-                sf = marc.get_subfield(field_tag, sf_code)
-                if sf is not None and sf.repeatable:
-                    cols.append((f"F{field_tag}{sf.code}", pyarrow_list_of_str))
+                if marc.subfield_can_repeat_in_record(field_tag, sf_code):
+                    cols.append((f"F{field_tag}{sf_code}", pyarrow_list_of_str))
                 else:
-                    cols.append((f"F{field_tag}{sf.code}", pyarrow_str))
+                    cols.append((f"F{field_tag}{sf_code}", pyarrow_str))
 
     for col in col_objects:
         cols.append((col.name, pyarrow_str))
