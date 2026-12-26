@@ -46,16 +46,18 @@ $ marctable csv --column 245a --column 650av --column 500 data.marc data.csv
 
 ```csv
 F245a,F650a,F650v,F500
-Leak testing CD-ROM,Gas leakage.,,['Title from disc label.']
-The Piers Plowman electronic archive.,"Manuscripts, English (Middle)",['Poetry.'],['Title from disc label.']
-"U.S. Geological Survey mineral databases, MRDS and MAS/MILS",Mines and mineral resources,"['Databases.', 'Directories.']",['Title from disc label.']
-WIPL-D,Electromagnetic waves,"['Software.', 'Software.', 'Software.']",['Title from disk label.']
-Theodore psalter,"Illumination of books and manuscripts, Byzantine","['Illustrations.', 'Facsimiles.']","['Title from jewel case.', 'Produced from the original text held in the British Library Rare Books collection.']"
-NEPA casebook,Environmental law,['Cases.'],['Title from disc label.']
-Records and history of the United States Geological Survey,Geological surveys,,['Title from disc label.']
-Nursing procedures,Nursing.,,['Title from disc label.']
-Nursing pharmacology made incredibly easy!,Nursing.,,['Title from disc label.']
+Leak testing CD-ROM,"['Leak detectors.', 'Gas leakage.']",,['Title from disc label.']
+The Piers Plowman electronic archive.,"['Christian pilgrims and pilgrimages', 'Manuscripts, English (Middle)']",['Poetry.'],['Title from disc label.']
+"U.S. Geological Survey mineral databases, MRDS and MAS/MILS","['Mines and mineral resources', 'Mines and mineral resources']","['Databases.', 'Directories.']",['Title from disc label.']
+WIPL-D,"['Antennas (Electronics)', 'Microwave circuits', 'Electromagnetic waves']","['Software.', 'Software.', 'Software.']",['Title from disk label.']
+Theodore psalter,"['Psalters', 'Manuscripts, Greek', 'Illumination of books and manuscripts, Byzantine']","['Illustrations.', 'Facsimiles.']","['Title from jewel case.', 'Produced from the original text held in the British Library Rare Books collection.']"
+NEPA casebook,['Environmental law'],['Cases.'],['Title from disc label.']
+Records and history of the United States Geological Survey,['Geological surveys'],,['Title from disc label.']
+Nursing procedures,['Nursing.'],,['Title from disc label.']
+Nursing pharmacology made incredibly easy!,"['Pharmacology.', 'Nursing.']",,['Title from disc label.']
 ```
+
+Each 650 field can contain only one subfield `a`, but a record can contain multiple 650 fields. The `F650a` column therefore holds a list, even for records with just one subject.
 
 ### Parquet
 

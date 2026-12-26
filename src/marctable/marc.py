@@ -106,6 +106,9 @@ class MARC:
         field = self.get_field(tag)
         return field.get_subfield(code)
 
+    def subfield_can_repeat_in_record(self, tag: str, code: str) -> bool:
+        return self.get_subfield(tag, code).repeatable or self.get_field(tag).repeatable
+
     @property
     def avram_file(self) -> pathlib.Path:
         return pathlib.Path(__file__).parent / "marc.json"

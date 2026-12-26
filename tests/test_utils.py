@@ -1,6 +1,8 @@
 import pathlib
+from io import BytesIO
 
 import pandas
+import pyarrow.parquet
 from pymarc import MARCReader
 from marctable.utils import (
     dataframe_iter,
@@ -134,6 +136,20 @@ def test_custom_fields_df() -> None:
         "Jackson, Jr., Charles N. Sherlock ; editor, Patrick O. Moore."
     )
     assert df.iloc[0]["F650"] == ["Leak detectors.", "Gas leakage."]
+
+
+def test_subfield_of_repeatable_field() -> None:
+    with open("test-data/utf8.marc", "rb") as source:
+        record = next(MARCReader(source))
+    assert record is not None
+
+    # Each 650 has just one $a, but both subjects belong to the record.
+    output = BytesIO()
+    to_parquet([record], output, columns=["650a", "245a"])
+    output.seek(0)
+    row = pyarrow.parquet.read_table(output).to_pylist()[0]
+    assert row["F650a"] == ["Leak detectors.", "Gas leakage."]
+    assert row["F245a"] == "Leak testing CD-ROM"
 
 
 def test_custom_subfields_df() -> None:
